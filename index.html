@@ -8,6 +8,10 @@
   <style>
     html, body { background: #111210; }
     :root { --bg:#111210; --card:#20221f; --card-alt:#292b27; --text:#f1f0e8; --muted:#a6a79f; --line:#454740; --accent:#d9ff67; --shadow:rgba(0,0,0,.28); }
+    [data-theme="light"] { --bg:#eeefe8; --card:#ffffff; --card-alt:#e4e7dd; --text:#20241b; --muted:#656b5d; --line:#c9cec0; --accent:#648d10; --shadow:rgba(49,60,35,.12); }
+    [data-theme="light"] .visual { background:#d9ff67; color:#171c0e; }
+    [data-theme="light"] .visual .period { color:#171c0e; }
+    [data-theme="light"] .arrow-circle { background:#d9ff67; }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
     body { margin:0; color:var(--text); font-family:Arial, Helvetica, sans-serif; background:var(--bg); transition:background .3s,color .3s; }
@@ -87,5 +91,26 @@
     </section>
     <footer><span>© 2026 PARTH GOYAL</span><span>MADE WITH CURIOSITY <span class="asterisk">✳</span></span></footer>
   </main>
+  <script>
+    (() => {
+      const button = document.querySelector('.theme-toggle');
+      const label = button.querySelector('.theme-label');
+      const icon = button.querySelector('.theme-icon');
+      let savedTheme;
+      try { savedTheme = localStorage.getItem('profile-theme'); } catch (_) {}
+      const initialTheme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark';
+      function setTheme(theme) {
+        const isLight = theme === 'light';
+        document.documentElement.dataset.theme = theme;
+        button.setAttribute('aria-pressed', String(isLight));
+        button.setAttribute('aria-label', `Switch to ${isLight ? 'dark' : 'light'} mode`);
+        label.textContent = isLight ? 'DARK MODE' : 'LIGHT MODE';
+        icon.textContent = isLight ? '?' : '?';
+        try { localStorage.setItem('profile-theme', theme); } catch (_) {}
+      }
+      setTheme(initialTheme);
+      button.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+    })();
+  </script>
 </body>
 </html>
