@@ -18,7 +18,7 @@
     a { color:inherit; text-decoration:none; }
     button { font:inherit; }
     :focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
-    .page { max-width:1450px; margin:auto; padding:0 5.2%; }
+    .page { max-width:1280px; margin:auto; padding:0 40px; }
     .topbar { height:92px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); }
     .brand { display:flex; align-items:center; gap:12px; font-size:11px; font-weight:800; letter-spacing:.12em; }
     .brand-mark { font-size:27px; letter-spacing:-.12em; }
@@ -29,7 +29,7 @@
     .intro, footer { display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:9px; font-weight:700; letter-spacing:.15em; }
     .intro { padding:38px 0 17px; }
     .slash { color:var(--accent); margin:0 5px; }
-    .grid { display:grid; grid-template-columns:1.15fr .85fr 1fr; grid-template-rows:315px 265px; gap:14px; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:350px 290px; gap:14px; }
     .card { position:relative; min-width:0; overflow:hidden; border:1px solid rgba(255,255,255,.06); border-radius:18px; background:var(--card); box-shadow:0 14px 30px var(--shadow), inset 0 1px 0 rgba(255,255,255,.06); padding:25px; transition:transform .3s, background .3s, box-shadow .3s; }
     .card:hover { transform:translateY(-4px); box-shadow:0 20px 38px var(--shadow), inset 0 1px 0 rgba(255,255,255,.09); }
     .card-top { display:flex; justify-content:space-between; align-items:center; position:relative; z-index:2; }
@@ -74,7 +74,7 @@
     .contact-bottom { display:flex; justify-content:space-between; border-top:1px solid var(--line); padding-top:15px; font-size:9px; font-weight:800; letter-spacing:.12em; }
     footer { padding:28px 0 35px; }
     @media (max-width:800px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto; } .hero { min-height:330px; } .visual,.about,.skills,.contact { min-height:245px; } .visual { grid-row:2; } .about { grid-row:2; } .contact-main { font-size:45px; } }
-    @media (max-width:520px) { .page { padding:0 18px; } .topbar { height:72px; } .intro { padding-top:28px; font-size:8px; } .intro > span:last-child { display:none; } .grid { grid-template-columns:minmax(0,1fr); gap:12px; } .hero { grid-column:auto; min-height:320px; } .visual,.about { grid-row:auto; } .visual { min-height:240px; } .about,.skills,.contact { min-height:225px; } h1 { font-size:clamp(60px,17vw,90px); } .hero-orb { right:-35%; } .card { padding:22px; } footer { font-size:8px; } }
+    @media (max-width:520px) { .page { padding:0 20px; } .topbar { height:72px; } .intro { padding-top:28px; font-size:8px; } .intro > span:last-child { display:none; } .grid { grid-template-columns:minmax(0,1fr); gap:12px; } .hero { grid-column:auto; min-height:320px; } .visual,.about { grid-row:auto; } .visual { min-height:240px; } .about,.skills,.contact { min-height:225px; } h1 { font-size:clamp(60px,17vw,90px); } .hero-orb { right:-35%; } .card { padding:22px; } footer { font-size:8px; } }
     @media (prefers-reduced-motion:reduce) { *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; } }
   </style>
 </head>
